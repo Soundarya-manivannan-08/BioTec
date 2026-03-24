@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Register – Stackly</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+
+<nav>
+  <!-- same navbar, active none or keep minimal -->
+  <div class="nav-container">
+    <div class="logo">Stack<span>ly</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn btn-primary active">Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="login-main">
+  <div class="auth-card">
+    <h1>Welcome to Stackly</h1>
+    <p class="subtitle">Access your dashboard, project portal, or client resources</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+
+    <form id="loginForm" class="auth-form active">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary full">Sign In</button>
+      <p class="or">or</p>
+      <button type="button" class="btn btn-google">Continue with Google</button>
+    </form>
+
+    <form id="registerForm" class="auth-form">
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-confirm">Confirm Password</label>
+        <input type="password" id="reg-confirm" required>
+      </div>
+      <button type="submit" class="btn btn-primary full">Create Account</button>
+    </form>
+
+    <p class="terms">By continuing, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a></p>
+  </div>
+</main>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    document.getElementById(tab.dataset.tab + 'Form').classList.add('active');
+  });
+});
+
+// Fake submit
+document.querySelectorAll('.auth-form').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Authentication successful! (demo)');
+  });
+});
+</script>
+
+</body>
+</html>
