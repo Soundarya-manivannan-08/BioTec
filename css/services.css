@@ -1,0 +1,195 @@
+/* css/services.css */
+
+/* Reset / base overrides if needed (but most are in common.css) */
+.services-hero,
+.services-section {
+  scroll-margin-top: 100px; /* for smooth scroll if using #anchors */
+}
+
+/* Hero section at top of services page */
+
+
+.hero-section::after {
+  content: '';  
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1581092160560-1c1e428e9d65?auto=format&fit=crop&q=85&w=2000') center/cover no-repeat;
+  animation: subtle-pan 30s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes subtle-pan {
+  0%   { transform: scale(1.08) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-4%, -3%); }
+}
+
+.hero-section {
+  position: relative;
+  height: 70vh;
+  min-height: 580px;
+  background: url('https://images.unsplash.com/photo-1581092160560-1c1e428e9d65?auto=format&fit=crop&q=85') center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 95, 70, 0.72) 0%,
+    rgba(6, 95, 70, 0.68) 40%,
+    rgba(6, 95, 70, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-section h1 {
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+}
+
+.hero-section .lead {
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  max-width: 760px;
+  margin: 0 auto;
+  opacity: 0.98;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Main services grid */
+.services-grid {
+  padding: 8rem 0 6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.service-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  border: 1px solid rgba(16, 185, 129, 0.08);
+}
+
+.service-card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.14);
+  border-color: #10b981;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  opacity: 0.9;
+}
+
+.service-icon {
+  font-size: 3.8rem;
+  color: #10b981;
+  margin: 2.5rem 0 1.8rem;
+  text-align: center;
+}
+
+.service-card h2 {
+  font-size: 1.85rem;
+  color: #065f46;
+  margin: 0 2.2rem 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.service-card ul {
+  list-style: none;
+  padding: 0 2.2rem 2.8rem;
+  font-size: 1.05rem;
+  color: #374151;
+  line-height: 1.9;
+}
+
+.service-card ul li {
+  position: relative;
+  padding-left: 1.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.service-card ul li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+
+/* Optional CTA section at bottom */
+.cta-section {
+  background: linear-gradient(135deg, #065f46, #10b981);
+  color: white;
+  text-align: center;
+  padding: 7rem 1rem;
+  margin: 4rem 0 0;
+  clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%);
+}
+
+.cta-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1.8rem;
+}
+
+.cta-section .btn {
+  font-size: 1.2rem;
+  padding: 1rem 2.6rem;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .services-grid {
+    gap: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: 70vh;
+    min-height: 580px;
+  }
+
+  .hero-section h1 {
+    font-size: 3.2rem;
+  }
+
+  .service-card ul {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding: 0 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.6rem;
+  }
+}
